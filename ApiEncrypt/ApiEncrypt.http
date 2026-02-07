@@ -1,0 +1,6 @@
+@ApiEncrypt_HostAddress = http://localhost:5201
+
+GET {{ApiEncrypt_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
