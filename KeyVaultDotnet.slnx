@@ -1,3 +1,5 @@
 <Solution>
   <Project Path="ApiEncrypt/ApiEncrypt.csproj" />
+  <Project Path="ApiEnvelope/ApiEnvelope.csproj" />
+  <Project Path="DefaultServices/DefaultServices.csproj" />
 </Solution>

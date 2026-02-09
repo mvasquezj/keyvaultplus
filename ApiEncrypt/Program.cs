@@ -1,4 +1,5 @@
 using ApiEncrypt;
+using DefaultServices;
 using Microsoft.AspNetCore.Mvc;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -7,6 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.AddKeyVault();
+builder.Services.AddSingleton<CryptographyFactory>();
 builder.Services.AddSingleton<EncryptionService>();
 var app = builder.Build();
 
@@ -18,14 +20,14 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.MapPost("/api/cipher", async ([FromBody] CipherRequest cipherRequest, 
+app.MapPost("/api/crypt", async ([FromBody] CipherRequest cipherRequest, 
     EncryptionService encryptionService, CancellationToken cancellationToken) =>
 {
     var result = await encryptionService.Encrypt(cipherRequest, cancellationToken);
     return result;
 });
 
-app.MapPost("/api/decipher", async ([FromBody] DecipherRequest decipherRequest, 
+app.MapPost("/api/decrypt", async ([FromBody] DecipherRequest decipherRequest, 
     EncryptionService encryptionService, CancellationToken cancellationToken) =>
 {
     var result = await encryptionService.Decrypt(decipherRequest, cancellationToken);

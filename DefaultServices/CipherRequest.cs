@@ -1,3 +1,3 @@
-namespace ApiEncrypt;
+namespace DefaultServices;
 
 public record CipherRequest(string Text);
