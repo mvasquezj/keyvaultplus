@@ -10,6 +10,7 @@ public class AesUtils
         var dek = new byte[32]; 
         RandomNumberGenerator.Fill(dek);
         return new DedKey(Id: Guid.NewGuid(), dek);
+        AppContext.SetSwitch()
     }
 
     public static AesResult Encrypt(byte[] dek, string text)
@@ -27,7 +28,7 @@ public class AesUtils
     
     public static string Decrypt(byte[] dek, string iv, string cipherText)
     {
-        using Aes aes = Aes.Create();
+        using var aes = Aes.Create();
         aes.Key = dek;
         aes.IV = Convert.FromBase64String(iv);
         var decryptor = aes.CreateDecryptor();
